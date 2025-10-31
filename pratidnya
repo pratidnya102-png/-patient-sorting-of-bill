@@ -1,0 +1,54 @@
+#include <stdio.h>
+#include <string.h>
+
+struct Patient {
+    int id;
+    char name[50];
+    int age;
+    float bill;
+};
+
+int main() {
+    int n, i, j;
+    struct Patient temp;
+
+    printf("Enter number of patients: ");
+    scanf("%d", &n);
+
+    struct Patient p[n];
+
+    
+    for(i = 0; i < n; i++) {
+        printf("\nEnter details of patient %d:\n", i + 1);
+        printf("ID: ");
+        scanf("%d", &p[i].id);
+        printf("Name: ");
+        scanf("%s", p[i].name);
+        printf("Age: ");
+        scanf("%d", &p[i].age);
+        printf("Medical Bill: ");
+        scanf("%f", &p[i].bill);
+    }
+
+    
+    for(i = 0; i < n - 1; i++) {
+        for(j = i + 1; j < n; j++) {
+            if(p[i].bill < p[j].bill) {
+                temp = p[i];
+                p[i] = p[j];
+                p[j] = temp;
+            }
+        }
+    }
+
+    
+    printf("\nPatient Information (Sorted by Bill - Highest to Lowest):\n");
+    printf("-----------------------------------------------------------\n");
+    printf("ID\tName\tAge\tBill\n");
+    printf("-----------------------------------------------------------\n");
+    for(i = 0; i < n; i++) {
+        printf("%d\t%s\t%d\t%.2f\n", p[i].id, p[i].name, p[i].age, p[i].bill);
+    }
+
+    return 0;
+}
